@@ -9,7 +9,6 @@ import type {
   Task,
   ProfileVersion,
   ViewId,
-  CurvePoint,
 } from './types';
 import {
   DEFAULT_CLASSES,

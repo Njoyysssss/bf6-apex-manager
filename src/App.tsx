@@ -1,3 +1,4 @@
+import type { ReactElement } from 'react';
 import { useAppStore } from './store';
 import type { ViewId } from './types';
 import {
@@ -19,7 +20,7 @@ import { Settings } from './components/Settings';
 import { WeaponsDB } from './components/WeaponsDB';
 import { Vehicles } from './components/Vehicles';
 
-const NAV: { id: ViewId; label: string; icon: () => JSX.Element }[] = [
+const NAV: { id: ViewId; label: string; icon: () => ReactElement }[] = [
   { id: 'dashboard', label: 'Dashboard', icon: IconDashboard },
   { id: 'loadouts', label: 'Loadouts', icon: IconLoadout },
   { id: 'weapons', label: 'Weapons DB', icon: IconLoadout },

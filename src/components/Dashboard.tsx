@@ -1,5 +1,4 @@
 import type { AppStore } from '../store';
-import { IconPlus } from './Icons';
 
 export function Dashboard({ store }: { store: AppStore }) {
   const { activeProfile, setView } = store;
