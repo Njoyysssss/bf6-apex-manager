@@ -132,3 +132,12 @@ MIT License
 ---
 
 Made for the Battlefield community.
+
+## v0.2.0 additions
+
+- **Meta Feed**: tier changes and notes loaded from `public/meta.json` (or any URL). Edit the file, commit, done.
+- **Recoil Charts**: model or paste measured spray patterns; path, climb and drift charts, counter-pull table, overlay compare.
+- **Compare**: two profiles side by side (overview, sensitivity curves, loadouts, keybinds).
+- **Vehicle Tuning Presets**: named presets per Ground / Jet / Helicopter, with an "in use" marker.
+- **Themes**: presets, custom accent, corner radius, text size (Settings).
+- **Cloud Sync**: private GitHub Gist, optional passphrase encryption (Settings).

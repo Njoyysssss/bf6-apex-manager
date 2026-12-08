@@ -32,7 +32,7 @@ html, body, #root {
   background: var(--bg-deep);
   color: var(--text);
   font-family: var(--font);
-  font-size: 14px;
+  font-size: var(--font-size, 14px);
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
 }
@@ -113,7 +113,7 @@ a {
 .logo {
   width: 32px;
   height: 32px;
-  background: linear-gradient(135deg, var(--accent), #f48c06);
+  background: linear-gradient(135deg, var(--accent), var(--accent-hover));
   border-radius: 6px;
   display: flex;
   align-items: center;
@@ -523,4 +523,13 @@ a {
   .sidebar {
     display: none;
   }
+}
+
+.nav-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  margin-left: auto;
+  flex-shrink: 0;
 }

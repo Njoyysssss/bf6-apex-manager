@@ -9,6 +9,8 @@ import type {
   Task,
   ProfileVersion,
   ViewId,
+  RecoilPattern,
+  VehiclePreset,
 } from './types';
 import {
   DEFAULT_CLASSES,
@@ -154,10 +156,12 @@ export function useAppStore() {
         const profiles = s.profiles.map((p) => {
           if (p.id !== s.activeProfileId) return p;
           const updated = updater({ ...p, updatedAt: Date.now() });
+          // Snapshots must not contain the version list itself, otherwise every
+          // save nests all earlier snapshots inside it and storage balloons.
           const version: ProfileVersion = {
             id: uid(),
             version: (p.versions[p.versions.length - 1]?.version ?? 0) + 1,
-            snapshot: JSON.stringify(updated),
+            snapshot: JSON.stringify({ ...updated, versions: [] }),
             createdAt: Date.now(),
             changeSummary,
           };
@@ -187,7 +191,7 @@ export function useAppStore() {
           const newVer: ProfileVersion = {
             id: uid(),
             version: (p.versions[p.versions.length - 1]?.version ?? 0) + 1,
-            snapshot: JSON.stringify(restored),
+            snapshot: JSON.stringify({ ...restored, versions: [] }),
             createdAt: Date.now(),
             changeSummary: `Rolled back to v${ver.version}`,
           };
@@ -292,6 +296,83 @@ export function useAppStore() {
     [updateProfile]
   );
 
+  const saveRecoilPattern = useCallback(
+    (pattern: RecoilPattern) => {
+      updateProfile((p) => {
+        const list = p.recoilPatterns ?? [];
+        const exists = list.some((r) => r.id === pattern.id);
+        return {
+          ...p,
+          recoilPatterns: exists ? list.map((r) => (r.id === pattern.id ? pattern : r)) : [...list, pattern],
+        };
+      }, `Saved recoil pattern: ${pattern.name}`);
+    },
+    [updateProfile]
+  );
+
+  const deleteRecoilPattern = useCallback(
+    (id: string) => {
+      updateProfile(
+        (p) => ({ ...p, recoilPatterns: (p.recoilPatterns ?? []).filter((r) => r.id !== id) }),
+        'Deleted recoil pattern'
+      );
+    },
+    [updateProfile]
+  );
+
+  const saveVehiclePreset = useCallback(
+    (preset: VehiclePreset) => {
+      updateProfile((p) => {
+        const list = p.vehiclePresets ?? [];
+        const exists = list.some((v) => v.id === preset.id);
+        return {
+          ...p,
+          vehiclePresets: exists ? list.map((v) => (v.id === preset.id ? preset : v)) : [...list, preset],
+        };
+      }, `Saved vehicle preset: ${preset.name}`);
+    },
+    [updateProfile]
+  );
+
+  const deleteVehiclePreset = useCallback(
+    (id: string) => {
+      updateProfile(
+        (p) => ({ ...p, vehiclePresets: (p.vehiclePresets ?? []).filter((v) => v.id !== id) }),
+        'Deleted vehicle preset'
+      );
+    },
+    [updateProfile]
+  );
+
+  const setVehiclePresetInUse = useCallback(
+    (id: string) => {
+      updateProfile((p) => {
+        const list = p.vehiclePresets ?? [];
+        const target = list.find((v) => v.id === id);
+        if (!target) return p;
+        return {
+          ...p,
+          vehiclePresets: list.map((v) =>
+            v.vehicleType === target.vehicleType ? { ...v, inUse: v.id === id } : v
+          ),
+        };
+      }, 'Changed in-use vehicle preset');
+    },
+    [updateProfile]
+  );
+
+  const replaceProfiles = useCallback((profiles: Profile[]) => {
+    setState((s) => {
+      if (!profiles.length) return s;
+      const keep = profiles.some((p) => p.id === s.activeProfileId) ? s.activeProfileId : profiles[0].id;
+      return {
+        ...s,
+        profiles: profiles.map((p) => ({ ...p, isActive: p.id === keep })),
+        activeProfileId: keep,
+      };
+    });
+  }, []);
+
   const exportProfile = useCallback(() => {
     if (!activeProfile) return null;
     const data = JSON.stringify(activeProfile, null, 2);
@@ -349,6 +430,12 @@ export function useAppStore() {
     updateKeybind,
     updateTask,
     addTask,
+    saveRecoilPattern,
+    deleteRecoilPattern,
+    saveVehiclePreset,
+    deleteVehiclePreset,
+    setVehiclePresetInUse,
+    replaceProfiles,
     exportProfile,
     importProfile,
     deleteProfile,

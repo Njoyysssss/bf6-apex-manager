@@ -71,3 +71,21 @@ export const IconChevron = () => (
     <polyline points="9 18 15 12 9 6" />
   </svg>
 );
+
+export const IconMeta = () => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M4 11a9 9 0 0 1 9 9" /><path d="M4 4a16 16 0 0 1 16 16" /><circle cx="5" cy="19" r="1" />
+  </svg>
+);
+
+export const IconRecoil = () => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <polyline points="3 18 8 12 12 15 17 7 21 4" /><circle cx="21" cy="4" r="1" />
+  </svg>
+);
+
+export const IconCompare = () => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <rect x="3" y="4" width="7" height="16" rx="1" /><rect x="14" y="4" width="7" height="16" rx="1" />
+  </svg>
+);

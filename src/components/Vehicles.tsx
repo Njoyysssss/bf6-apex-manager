@@ -1,4 +1,7 @@
 import { useState } from 'react';
+import type { AppStore } from '../store';
+import type { MetaApi } from '../meta';
+import { VehiclePresets } from './VehiclePresets';
 import {
   VEHICLE_BUILDS,
   VEHICLE_SETTINGS,
@@ -6,9 +9,9 @@ import {
   type VehicleBuild,
 } from '../vehiclesDatabase';
 
-type Tab = 'builds' | 'settings' | 'keybinds';
+type Tab = 'builds' | 'settings' | 'presets' | 'keybinds';
 
-export function Vehicles() {
+export function Vehicles({ store, meta }: { store: AppStore; meta: MetaApi }) {
   const [tab, setTab] = useState<Tab>('builds');
   const [selected, setSelected] = useState<VehicleBuild | null>(VEHICLE_BUILDS[0]);
   const [kbFilter, setKbFilter] = useState<'All' | 'Ground' | 'Aircraft (Jet)' | 'Helicopter' | 'Shared'>('All');
@@ -32,6 +35,9 @@ export function Vehicles() {
         </button>
         <button className={`tab ${tab === 'settings' ? 'active' : ''}`} onClick={() => setTab('settings')}>
           Best Settings
+        </button>
+        <button className={`tab ${tab === 'presets' ? 'active' : ''}`} onClick={() => setTab('presets')}>
+          Tuning Presets
         </button>
         <button className={`tab ${tab === 'keybinds' ? 'active' : ''}`} onClick={() => setTab('keybinds')}>
           Keybinds
@@ -62,7 +68,7 @@ export function Vehicles() {
                     <td style={{ fontWeight: 500 }}>{v.name}</td>
                     <td style={{ fontSize: 12, color: 'var(--text-muted)' }}>{v.category}</td>
                     <td>
-                      <span className="badge badge-success">{v.tier}</span>
+                      <span className="badge badge-success">{meta.vehicleTier(v.name, v.tier)}</span>
                     </td>
                   </tr>
                 ))}
@@ -80,7 +86,7 @@ export function Vehicles() {
                       {selected.variants} · Ideal: {selected.idealClass}
                     </div>
                   </div>
-                  <span className="badge badge-success">Tier {selected.tier}</span>
+                  <span className="badge badge-success">Tier {meta.vehicleTier(selected.name, selected.tier)}</span>
                 </div>
 
                 <div className="card-title" style={{ marginBottom: 10 }}>Loadout Slots</div>
@@ -167,6 +173,8 @@ export function Vehicles() {
           </div>
         </div>
       )}
+
+      {tab === 'presets' && <VehiclePresets store={store} />}
 
       {tab === 'keybinds' && (
         <div className="flex flex-col gap-4">

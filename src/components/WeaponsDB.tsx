@@ -1,4 +1,5 @@
 import { useState, useMemo } from 'react';
+import type { MetaApi } from '../meta';
 import {
   WEAPONS_DATABASE,
   WEAPON_CATEGORIES,
@@ -15,14 +16,19 @@ const TIER_COLORS: Record<WeaponTier, string> = {
   D: '#5c657a',
 };
 
-export function WeaponsDB() {
+export function WeaponsDB({ meta }: { meta: MetaApi }) {
   const [category, setCategory] = useState<WeaponCategory | 'All'>('All');
   const [tierFilter, setTierFilter] = useState<WeaponTier | 'All'>('All');
   const [search, setSearch] = useState('');
   const [selected, setSelected] = useState<WeaponBuild | null>(null);
 
+  const weapons = useMemo(
+    () => WEAPONS_DATABASE.map((w) => ({ ...w, tier: meta.weaponTier(w.name, w.tier) })),
+    [meta]
+  );
+
   const filtered = useMemo(() => {
-    return WEAPONS_DATABASE.filter((w) => {
+    return weapons.filter((w) => {
       if (category !== 'All' && w.category !== category) return false;
       if (tierFilter !== 'All' && w.tier !== tierFilter) return false;
       if (search && !w.name.toLowerCase().includes(search.toLowerCase())) return false;
@@ -31,7 +37,7 @@ export function WeaponsDB() {
       const tierOrder = { S: 0, A: 1, B: 2, C: 3, D: 4 };
       return tierOrder[a.tier] - tierOrder[b.tier] || a.name.localeCompare(b.name);
     });
-  }, [category, tierFilter, search]);
+  }, [weapons, category, tierFilter, search]);
 
   return (
     <div className="flex flex-col gap-4">
@@ -39,7 +45,7 @@ export function WeaponsDB() {
         <div>
           <h2 style={{ fontSize: 18, fontWeight: 600 }}>Weapons Database</h2>
           <p style={{ fontSize: 12, color: 'var(--text-muted)' }}>
-            Best builds from bftactics.com · Updated 11-11-2026 · {WEAPONS_DATABASE.length} weapons
+            Best builds from bftactics.com · Built-in data 11-11-2026{meta.feed ? ` · Tiers from meta feed ${meta.feed.updated}` : ''} · {WEAPONS_DATABASE.length} weapons
           </p>
         </div>
         <input
@@ -102,7 +108,7 @@ export function WeaponsDB() {
                     <span
                       className="badge"
                       style={{
-                        background: `${TIER_COLORS[w.tier]}22`,
+                        background: `color-mix(in srgb, ${TIER_COLORS[w.tier]} 15%, transparent)`,
                         color: TIER_COLORS[w.tier],
                         fontWeight: 700,
                       }}
@@ -129,7 +135,7 @@ export function WeaponsDB() {
                     <span
                       className="badge"
                       style={{
-                        background: `${TIER_COLORS[selected.tier]}22`,
+                        background: `color-mix(in srgb, ${TIER_COLORS[selected.tier]} 15%, transparent)`,
                         color: TIER_COLORS[selected.tier],
                         fontWeight: 700,
                       }}

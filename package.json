@@ -1,7 +1,7 @@
 {
   "name": "bf6-apex-manager",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -25,5 +25,5 @@
     "vite": "^8.4.0"
   },
   "description": "Battlefield 6 all-in-one companion: loadouts, weapons DB, sensitivity, keybinds, vehicles, progress tracker",
-  "homepage": "https://YOUR_USERNAME.github.io/bf6-apex-manager"
+  "homepage": "https://njoyysssss.github.io/bf6-apex-manager/"
 }

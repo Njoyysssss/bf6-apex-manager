@@ -49,12 +49,19 @@ export function Sensitivity({ store }: { store: AppStore }) {
     const w = rect.width;
     const h = rect.height;
     const pad = 30;
+    const css = getComputedStyle(document.documentElement);
+    const v = (name: string, fallback: string) => css.getPropertyValue(name).trim() || fallback;
+    const cBg = v('--bg-elevated', '#1a1e26');
+    const cGrid = v('--border', '#2a3140');
+    const cText = v('--text-muted', '#8b93a7');
+    const cAccent = v('--accent', '#e85d04');
+    const cHover = v('--accent-hover', '#f48c06');
 
-    ctx.fillStyle = '#1a1e26';
+    ctx.fillStyle = cBg;
     ctx.fillRect(0, 0, w, h);
 
     // Grid
-    ctx.strokeStyle = '#2a3140';
+    ctx.strokeStyle = cGrid;
     ctx.lineWidth = 1;
     for (let i = 0; i <= 10; i++) {
       const x = pad + ((w - pad * 2) * i) / 10;
@@ -70,7 +77,7 @@ export function Sensitivity({ store }: { store: AppStore }) {
     }
 
     // Axes labels
-    ctx.fillStyle = '#8b93a7';
+    ctx.fillStyle = cText;
     ctx.font = '11px Inter, sans-serif';
     ctx.fillText('Input →', w / 2 - 20, h - 8);
     ctx.save();
@@ -88,7 +95,7 @@ export function Sensitivity({ store }: { store: AppStore }) {
     });
 
     // Curve line
-    ctx.strokeStyle = '#e85d04';
+    ctx.strokeStyle = cAccent;
     ctx.lineWidth = 2.5;
     ctx.beginPath();
     points.forEach((p, i) => {
@@ -103,7 +110,7 @@ export function Sensitivity({ store }: { store: AppStore }) {
       const c = toCanvas(p);
       ctx.beginPath();
       ctx.arc(c.x, c.y, dragging === i ? 8 : 6, 0, Math.PI * 2);
-      ctx.fillStyle = dragging === i ? '#f48c06' : '#e85d04';
+      ctx.fillStyle = dragging === i ? cHover : cAccent;
       ctx.fill();
       ctx.strokeStyle = '#fff';
       ctx.lineWidth = 1.5;

@@ -74,6 +74,43 @@ export interface Profile {
   keybinds: Keybind[];
   tasks: Task[];
   versions: ProfileVersion[];
+  recoilPatterns?: RecoilPattern[];
+  vehiclePresets?: VehiclePreset[];
+}
+
+export interface RecoilParams {
+  rpm: number;
+  magSize: number;
+  verticalPerShot: number; // units of climb per shot
+  verticalRamp: number; // -1..2, how much the kick grows (or shrinks) across the mag
+  horizontalDrift: number; // steady sideways drift per shot
+  swingAmp: number; // amplitude of left/right sway
+  swingPeriod: number; // shots per full sway cycle
+  randomness: number; // random jitter amplitude
+  seed: number;
+}
+
+export interface RecoilPattern {
+  id: string;
+  name: string;
+  weapon: string;
+  params: RecoilParams;
+  customText: string; // measured "x,y" lines; used instead of the model when useCustom is true
+  useCustom: boolean;
+  notes: string;
+  updatedAt: number;
+}
+
+export type VehicleType = 'Ground' | 'Jet' | 'Helicopter';
+
+export interface VehiclePreset {
+  id: string;
+  name: string;
+  vehicleType: VehicleType;
+  values: Record<string, string>;
+  notes: string;
+  inUse: boolean;
+  updatedAt: number;
 }
 
 export interface AppState {
@@ -88,6 +125,9 @@ export type ViewId =
   | 'loadouts'
   | 'weapons'
   | 'vehicles'
+  | 'meta'
+  | 'recoil'
+  | 'compare'
   | 'sensitivity'
   | 'keybinds'
   | 'tracker'
